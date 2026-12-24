@@ -1,0 +1,79 @@
+---
+type IconName = 'bolt' | 'shield' | 'star' | 'sparkles' | 'heart' | 'check';
+
+interface FeatureItem {
+	icon?: IconName;
+	title: string;
+	body: string;
+}
+
+interface Props {
+	id?: string;
+	title: string;
+	items?: FeatureItem[];
+}
+
+const { id = '', title, items = [] } = Astro.props;
+
+// 24x24 outline stroke paths (heroicons, MIT). Unknown/missing icons fall
+// back to `star`. All paths render through one shared <svg> shell.
+const iconPaths: Record<IconName, string[]> = {
+	bolt: ['M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z'],
+	shield: [
+		'M9 12.75L11.25 15 15 9.75',
+		'M12 2.714A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z',
+	],
+	star: [
+		'M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.562.562 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z',
+	],
+	sparkles: [
+		'M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z',
+		'M18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z',
+	],
+	heart: [
+		'M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z',
+	],
+	check: ['M9 12.75L11.25 15 15 9.75', 'M21 12a9 9 0 11-18 0 9 9 0 0118 0z'],
+};
+
+const iconFor = (icon: IconName | undefined): string[] => iconPaths[icon ?? 'star'];
+---
+
+<section class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16" id={id || undefined}>
+	{title.trim() !== '' && <h2 class="text-center text-3xl font-semibold tracking-tight text-pine-950 sm:text-4xl">{title}</h2>}
+
+	<ul
+		class:list={[
+			'grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-8',
+			title.trim() !== '' && 'mt-10 sm:mt-12',
+		]}
+	>
+		{
+			items.map((item) => (
+				<li class="h-full">
+					<div class="h-full rounded-2xl border border-sand-200 bg-sand-50 p-6 shadow-soft transition-all duration-300 motion-safe:hover:-translate-y-1.5 motion-safe:hover:shadow-lift sm:p-8">
+						<span
+							class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-pine-100 text-pine-800"
+							aria-hidden="true"
+						>
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="1.5"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								class="h-6 w-6"
+							>
+								{iconFor(item.icon).map((d) => <path d={d} />)}
+							</svg>
+						</span>
+						<h3 class="mt-5 text-lg font-semibold text-pine-950">{item.title}</h3>
+						<p class="mt-2 leading-relaxed text-stone-600">{item.body}</p>
+					</div>
+				</li>
+			))
+		}
+	</ul>
+</section>

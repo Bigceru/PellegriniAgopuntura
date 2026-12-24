@@ -1,0 +1,86 @@
+---
+import { marked } from 'marked';
+
+type ImagePosition = 'left' | 'right';
+
+interface Props {
+	id?: string;
+	eyebrow?: string;
+	headline: string;
+	body?: string;
+	ctaText?: string;
+	ctaUrl?: string;
+	secondaryText?: string;
+	secondaryUrl?: string;
+	image?: string;
+	imageAlt?: string;
+	imagePosition?: ImagePosition;
+}
+
+const {
+	id = '',
+	eyebrow = '',
+	headline,
+	body = '',
+	ctaText = '',
+	ctaUrl = '',
+	secondaryText = '',
+	secondaryUrl = '',
+	image = '',
+	imageAlt = '',
+	imagePosition = 'right',
+} = Astro.props;
+
+const hasText = (value?: string): boolean => (value ?? '').trim() !== '';
+
+const hasEyebrow = hasText(eyebrow);
+const hasBody = hasText(body);
+const hasCta = hasText(ctaText) && hasText(ctaUrl);
+const hasSecondary = hasText(secondaryText) && hasText(secondaryUrl);
+const hasImage = hasText(image);
+
+const bodyHtml = hasBody ? (marked.parse(body) as string) : '';
+---
+
+<section
+	id={id || undefined}
+	class:list={[
+		'hero',
+		'hero--split',
+		!hasImage && 'hero--split--text',
+		imagePosition === 'left' && 'hero--media-left',
+	]}
+	aria-labelledby="hero-h"
+>
+	<div class="wrap">
+		<div class="hero-split__copy">
+			{hasEyebrow && <p class="t-label">{eyebrow}</p>}
+			<h1 id="hero-h">{headline}</h1>
+			{hasBody && <div class="hero__lead hero-split__body" set:html={bodyHtml} />}
+			{(hasCta || hasSecondary) && (
+				<div class="btn-row">
+					{hasCta && (
+						<a class="btn btn--primary" href={ctaUrl}>
+							{ctaText}
+							<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+								<path class="m-arrow__stem" d="M1 6h8" />
+								<path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
+							</svg>
+						</a>
+					)}
+					{hasSecondary && (
+						<a class="btn btn--secondary" href={secondaryUrl}>
+							{secondaryText}
+						</a>
+					)}
+				</div>
+			)}
+		</div>
+
+		{hasImage && (
+			<div class="hero-split__media">
+				<img src={image} alt={imageAlt} fetchpriority="high" data-source="stand-in" />
+			</div>
+		)}
+	</div>
+</section>

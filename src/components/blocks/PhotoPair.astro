@@ -1,0 +1,50 @@
+---
+interface PhotoItem {
+	image: string;
+	alt?: string;
+}
+
+interface Props {
+	id?: string;
+	title?: string;
+	intro?: string;
+	items?: PhotoItem[];
+}
+
+// Two photographs, one ratio, one light, nothing under them: what they show
+// is said in the line above.
+const { id = '', title = '', intro = '', items = [] } = Astro.props;
+
+const hasText = (value?: string): boolean => (value ?? '').trim() !== '';
+
+const hasTitle = hasText(title);
+const hasIntro = hasText(intro);
+const photos = items.filter((item) => hasText(item.image)).slice(0, 2);
+---
+
+{
+	photos.length === 2 && (
+		<section class="section" id={id || undefined} aria-labelledby={hasTitle ? 'studio-h' : undefined}>
+			<div class="wrap">
+				<div class="section-head">
+					{hasTitle && <h2 id="studio-h">{title}</h2>}
+					{hasIntro && <p>{intro}</p>}
+				</div>
+
+				<div class="grid grid--top photo-pair">
+					{photos.map((photo) => (
+						<div class="span-6 frame frame--photo" style="--ratio: 75%">
+							<img
+								class="frame__img"
+								src={photo.image}
+								alt={photo.alt}
+								loading="lazy"
+								data-source="stand-in"
+							/>
+						</div>
+					))}
+				</div>
+			</div>
+		</section>
+	)
+}

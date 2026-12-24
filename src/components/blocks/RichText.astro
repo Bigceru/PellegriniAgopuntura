@@ -1,0 +1,33 @@
+---
+import { marked } from 'marked';
+
+interface Props {
+	id?: string;
+	content: string;
+}
+
+const { id = '', content = '' } = Astro.props;
+const html = marked.parse(content) as string;
+const hasContent = content.trim() !== '';
+---
+
+{
+	hasContent && (
+		<div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12" id={id || undefined}>
+			<slot />
+			<div
+				class="prose prose-lg prose-stone max-w-none
+					prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-pine-950
+					prose-p:leading-relaxed
+					prose-a:font-medium prose-a:text-pine-700 prose-a:underline-offset-4 hover:prose-a:text-pine-600
+					prose-strong:text-stone-900
+					prose-blockquote:border-honey-400 prose-blockquote:font-normal prose-blockquote:text-stone-700
+					prose-code:rounded prose-code:bg-sand-100 prose-code:px-1.5 prose-code:py-0.5 prose-code:font-normal prose-code:text-pine-800 prose-code:before:content-[''] prose-code:after:content-['']
+					prose-pre:rounded-xl prose-pre:bg-pine-950 prose-pre:text-sand-100
+					prose-li:marker:text-honey-500
+					prose-hr:border-sand-200"
+				set:html={html}
+			/>
+		</div>
+	)
+}

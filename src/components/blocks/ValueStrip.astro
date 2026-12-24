@@ -1,0 +1,58 @@
+---
+interface ValueItem {
+	title: string;
+	body?: string;
+}
+
+interface Props {
+	id?: string;
+	title?: string;
+	items?: ValueItem[];
+}
+
+const { id = '', title = '', items = [] } = Astro.props;
+
+const hasText = (value?: string): boolean => (value ?? '').trim() !== '';
+
+const values = items.filter((item) => hasText(item.title));
+const hasTitle = hasText(title);
+---
+
+{
+	values.length > 0 && (
+		<section class="value-strip" id={id || undefined} aria-label={hasTitle ? title : 'Punti chiave'}>
+			<div class="wrap">
+				{hasTitle && <p class="t-label mb-4">{title}</p>}
+				<ul class="value-strip__list">
+					{values.map((item) => (
+						<li class="flex items-start gap-3">
+							<span
+								class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-pine-100 text-pine-800"
+								aria-hidden="true"
+							>
+								<svg
+									xmlns="http://www.w3.org/2000/svg"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.8"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									class="h-3.5 w-3.5"
+								>
+									<path d="m4.5 12.75 6 6 9-13.5" />
+								</svg>
+							</span>
+							<div>
+								<p class="font-medium text-pine-950">{item.title}</p>
+								{hasText(item.body) && (
+									<p class="mt-1 text-sm leading-relaxed text-stone-600">{item.body}</p>
+								)}
+							</div>
+						</li>
+					))}
+				</ul>
+			</div>
+		</section>
+	)
+}

@@ -1,0 +1,8 @@
+# Local Cloudflare runtime variables for `astro preview` / `wrangler dev`.
+# Copy to `.dev.vars` (git-ignored). Secrets belong here, never in git.
+PUBLIC_KEYSTATIC_GITHUB_REPO=your-user/your-repo
+KEYSTATIC_GITHUB_CLIENT_ID=
+KEYSTATIC_GITHUB_CLIENT_SECRET=
+KEYSTATIC_SECRET=
+PUBLIC_KEYSTATIC_GITHUB_APP_SLUG=
+PUBLIC_SITE_URL=http://localhost:4321

@@ -1,0 +1,344 @@
+/*
+  Site layer — page-specific styles on top of kit.css.
+  Keep gate-sensitive class names in markup: wrap, grid, span-*, hero--photo,
+  section-head, btn, closing__cta, rows, faq, section.
+*/
+
+/* Brand tokens (override kit defaults). */
+:root {
+  --p-bg: #f8f3ea;
+  --p-surface: #efe6d7;
+  --p-ink: #2a2118;
+  --p-muted: #5b5145;
+  --p-accent: #8a551b;
+  --p-accent-ink: #fdf8ef;
+  --p-action: #8a551b;
+  --p-action-ink: #fdf8ef;
+  --p-inv-bg: #1e231a;
+  --p-inv-surface: #2a3124;
+  --p-inv-ink: #f5efe3;
+  --p-inv-muted: #c0bca9;
+  --p-inv-accent: #d9a45b;
+  --p-inv-accent-ink: #1e1a12;
+  --p-inv-action: #d3a15c;
+  --p-inv-action-ink: #1e1a12;
+  --font-display: "Red Hat Display", system-ui, sans-serif;
+  --font-text: "Red Hat Text", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+}
+
+/* Statement / word-highlight moment */
+main > .statement > .wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  gap: var(--space-5);
+}
+.statement .mo-wh__text { max-width: 960px; }
+
+/* Split hero: copy beside a portrait image. */
+.hero--split > .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(var(--space-6), 5vw, var(--space-9));
+  height: 100%;
+}
+.hero--split--text > .wrap { grid-template-columns: minmax(0, 1fr); }
+.hero-split__copy { display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; }
+.hero--split .hero__lead { max-width: 54ch; }
+.hero-split__body > :first-child { margin-top: 0; }
+.hero-split__body > * + * { margin-top: var(--space-4); }
+.hero-split__media {
+  position: relative;
+  height: 100%;
+  min-height: 420px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.hero-split__media img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+.hero--media-left .hero-split__copy { order: 2; }
+.hero--media-left .hero-split__media { order: 1; }
+@media (max-width: 1023px) {
+  .hero--split > .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    height: auto;
+  }
+  .hero-split__media {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+    order: 2;
+  }
+  .hero--media-left .hero-split__copy { order: 0; }
+  .hero--media-left .hero-split__media { order: 2; }
+}
+
+/* Thin proof strips: the kit gives every top-level section a full screen. */
+.value-strip,
+.logo-strip { padding-block: var(--space-5); }
+.value-strip { border-block: 1px solid var(--line); }
+main > :is(.value-strip, .logo-strip) {
+  height: auto;
+  min-height: 0;
+  padding-block: var(--space-5);
+}
+
+/* Block grids: kit `.grid > *` spans all 12 columns, so block cards use their own. */
+.value-strip__list,
+.logo-strip__list,
+.card-grid__list,
+.testimonial-grid { display: grid; margin: 0; padding: 0; list-style: none; }
+.value-strip__list { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+.logo-strip__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); align-items: center; }
+.logo-strip__link { display: flex; justify-content: center; width: 100%; }
+.card-grid__list,
+.testimonial-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+/* kit.css resets img to height:auto unlayered; it beats Tailwind's layered .h-full. */
+.card-grid__list img { height: 100%; width: 100%; object-fit: contain; }
+.testimonial-grid { gap: var(--space-5); }
+@media (min-width: 640px) {
+  .value-strip__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .logo-strip__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .card-grid__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .testimonial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+}
+@media (min-width: 1024px) {
+  .logo-strip__list { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-6); }
+  .card-grid__list:not(.card-grid__list--2) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .testimonial-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); }
+}
+
+/* Services section */
+.services__photo { margin-top: 0; inset-inline: 0; }
+.services__note { margin-top: var(--space-6); max-width: 46ch; }
+
+/* Photo pair & FAQ layout */
+.photo-pair { row-gap: var(--space-6); }
+.faq-split { row-gap: var(--space-7); }
+.faq-split .faq { align-self: start; }
+/* At desktop widths the kit locks sections to 100svh; FAQ grids can run taller. */
+@media (min-width: 1280px) {
+  main > :is(section, .section):has(.faq) {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+}
+
+/* FAQ: side-by-side cards, wide enough for complete markdown answers. */
+.faq > :is(.faq__item, details) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.faq > :is(.faq__item, details):first-child { padding-top: var(--space-5); }
+.faq-split .faq {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.faq .faq__item h3 a { color: var(--action); text-decoration: underline; text-underline-offset: 3px; }
+.faq .faq__answer > :first-child { margin-top: 0; }
+.faq .faq__answer > :last-child { margin-bottom: 0; }
+.faq .faq__answer p { margin: 0 0 var(--space-3); max-width: none; }
+.faq .faq__answer ul,
+.faq .faq__answer ol { margin: 0 0 var(--space-3); padding-left: 1.2em; }
+.faq .faq__answer li + li { margin-top: var(--space-1); }
+.faq .faq__answer a { color: var(--action); text-decoration: underline; text-underline-offset: 3px; }
+.faq .faq__answer strong { font-weight: 500; }
+
+/* Callout message (Markdown) */
+.callout__message > :first-child { margin-top: 0; }
+.callout__message > :last-child { margin-bottom: 0; }
+.callout__message p { margin: 0 0 var(--space-3); }
+.callout__message ul,
+.callout__message ol { margin: var(--space-2) 0 var(--space-3); padding-left: 1.2em; }
+.callout__message li + li { margin-top: var(--space-1); }
+.callout__message a { color: var(--action); text-decoration: underline; text-underline-offset: 3px; }
+.callout__message strong { font-weight: 500; color: var(--ink); }
+
+/* Steps (home) */
+.steps__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5) var(--gutter);
+  margin: 0 0 var(--space-7);
+  padding: 0;
+  list-style: none;
+}
+.steps__num {
+  display: block;
+  margin-bottom: var(--space-3);
+  font: 500 var(--text-label) / 1 var(--font-text);
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.steps__list h3 {
+  font: 500 var(--text-lead) / 1.4 var(--font-text);
+  letter-spacing: 0;
+  margin-bottom: var(--space-2);
+}
+.steps__list p { color: var(--muted); max-width: 34ch; }
+.steps__photo {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 220px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.steps__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+/* Credits label (Italian) */
+.credits > summary::after { content: "Crediti"; }
+.credits[open] > summary::after { content: "Nascondi"; }
+
+/* Long buttons must wrap, not overflow at 320px */
+.closing__cta .btn,
+.nav__actions .btn,
+.actionbar .btn { white-space: normal; text-align: center; }
+
+/* Floating next-section control — same orange as the primary buttons. */
+.scroll-btn {
+  position: fixed;
+  right: calc(var(--gut) + var(--space-2));
+  bottom: calc(var(--bar, 0px) + var(--space-5));
+  z-index: 45;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--action);
+  color: var(--action-ink);
+  box-shadow: 0 8px 24px -8px color-mix(in oklab, var(--ink) 45%, transparent);
+  cursor: pointer;
+  transition: transform var(--m-press, 90ms) var(--ease), background-color var(--m-out, 120ms) var(--ease),
+    box-shadow var(--m-out, 120ms) var(--ease);
+}
+.scroll-btn[hidden] { display: none; }
+.scroll-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.scroll-btn:hover {
+  transform: translateY(-2px);
+  background: color-mix(in oklab, var(--action) 86%, var(--ink));
+  box-shadow: 0 12px 28px -8px color-mix(in oklab, var(--ink) 45%, transparent);
+}
+.scroll-btn:active { transform: translateY(1px) scale(0.96); }
+.scroll-btn:focus-visible { outline: 2px solid var(--action-ink); outline-offset: 3px; }
+
+/* Inner pages (blocks are not direct main > section children) */
+/* The nav is fixed: anchor jumps land the section top exactly at the nav's
+   bottom edge, so no sliver of the previous block stays visible. */
+html { scroll-padding-top: var(--nav-height); }
+.page-content {
+  padding-top: calc(var(--nav-height)); /* + var(--space-8) */
+  padding-bottom: var(--space-9);
+}
+.page-hero { padding: var(--space-6) 0 var(--space-6); }
+.page-hero h1 { font-size: var(--text-h1); max-width: 20ch; }
+.page-hero .t-label + h1 { margin-top: var(--space-3); }
+.page-hero .t-lead { margin-top: var(--space-5); max-width: 52ch; color: var(--muted); }
+.page-hero .btn-row { margin-top: var(--space-6); }
+.article-hero h1 { max-width: 32ch; }
+
+/* Kit resets block margins; restore the article's vertical rhythm here. */
+.prose :is(p, ul, ol, blockquote) {
+  margin-block: 1.2em;
+}
+.prose :is(p, li, blockquote) {
+  line-height: 1.8;
+}
+.prose :is(h2, h3, h4) {
+  margin-top: clamp(var(--space-6), 3.5vw, var(--space-7));
+  margin-bottom: var(--space-6);
+  text-wrap: wrap; /* fill each line before wrapping; kit's balance splits headings evenly */
+}
+.prose > :first-child { margin-top: 0; }
+.prose > :last-child { margin-bottom: 0; }
+.prose :is(ul, ol) { padding-left: 1.4em; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li + li { margin-top: var(--space-1); }
+
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-block: var(--space-6);
+  margin-inline: auto;
+  border-radius: var(--radius-md);
+}
+
+/* Blog article cover, inside the reading column above the text. */
+.article-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: var(--space-7);
+  border-radius: var(--radius-lg);
+}
+
+/* Bibliography at the foot of an article */
+.article-bibliography {
+  margin-top: var(--space-7);
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+.article-bibliography p { margin: 0 0 var(--space-2); }
+.article-bibliography p:last-child { margin-bottom: 0; }
+.article-bibliography strong { color: var(--ink); }
+
+/* Responsive */
+@media (max-width: 1023px) {
+  .faq-split .faq { grid-template-columns: minmax(0, 1fr); }
+  .services__photo { margin-top: var(--space-6); }
+  .steps__list { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+  .steps__photo { flex: none; aspect-ratio: 3 / 1; margin-top: var(--space-6); }
+}
+@media (max-width: 639px) {
+  .scroll-btn { bottom: calc(var(--bar, 0px) + var(--space-4)); width: 48px; height: 48px; }
+  .steps__photo { aspect-ratio: 4 / 3; }
+  #trattamenti {
+    --section-pad-top: 72px;
+    --section-pad-bottom: 16px;
+  }
+  #trattamenti .section-head { margin-bottom: var(--space-4); }
+  #trattamenti .services__photo { --ratio: 35%; margin-top: var(--space-4); }
+  #trattamenti .services__note { margin-top: var(--space-3); }
+  #trattamenti .btn-row { margin-top: var(--space-3) !important; }
+  #trattamenti .rows > li { padding-block: 10px; }
+}

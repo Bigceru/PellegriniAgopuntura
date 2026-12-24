@@ -1,0 +1,13 @@
+{
+  "title": "Chi sono",
+  "description": "Conosci chi ti tratta e scopri come il trattamento viene costruito intorno a te.",
+  "blocks": [
+    {
+      "discriminant": "richText",
+      "value": {
+        "content": "## Dott.ssa Nadia Pellegrini\n\n*Medico chirurgo – Medicina Tradizionale Cinese e Agopuntura*\n\n<img src=\"/taste/foto-lavoro.webp\" width=\"316\" height=\"308\" style=\"float: left;margin-block: auto;margin-right: 15px;\">\n\n**Laureata in Medicina e Chirurgia** presso l’Università degli Studi di Verona nel 2005, ho conseguito la specializzazione in Psichiatria nel 2009. Ho maturato oltre quindici anni di esperienza clinica, inizialmente come dirigente medico presso strutture sanitarie pubbliche della Lombardia e, dal 2017, come libera professionista e consulente presso strutture sanitarie specialistiche.\n\nDa sempre interessata alla medicina integrata e alle relazioni tra mente e corpo, ho approfondito lo studio delle neuroscienze e della psiconeuroendocrinoimmunologia (PNEI). Per interesse personale ho studiato a lungo le filosofie orientali, insegnando yoga e meditazione e praticando Qi Gong.\n\n<br />\nIl mio percorso professionale mi ha condotta alla <strong>Medicina Tradizionale Cinese</strong> e all’<strong>Agopuntura</strong>, attraverso la formazione triennale presso il Centro Studi So Wen di Milano, storica scuola italiana fondata nel 1974 e punto di riferimento per la formazione dei medici agopuntori.\n\n### Il mio approccio\n\nCredo in una medicina che sappia coniugare il rigore scientifico della medicina moderna con la visione unitaria dell’essere umano propria della tradizione medica cinese.\n\nAttraverso l’agopuntura propongo percorsi terapeutici personalizzati, orientati alla cura dei disturbi, alla promozione della salute e al sostegno dei naturali meccanismi di regolazione dell’organismo.\n\n### Formazione e qualifiche\n\n* **2005** – Laurea in Medicina e Chirurgia, Università di Verona.\n* **2009** – Specializzazione in Psichiatria, Università di Verona.\n* **2015** – Diploma di insegnante yoga, EFOA.\n* **2022** – Master universitario di II livello in PNEI e Neuroscienze.\n* **2023** – Accreditamento europeo come psicoterapeuta esperto in EMDR.\n* **2023–2026** – Formazione triennale in Medicina Tradizionale Cinese e Agopuntura, Centro Studi So Wen, Milano.\n\n---\n\nIscritta all’Ordine dei Medici di Brescia, n. 9864.\n\n> *Tradizione e scienza al servizio della salute della persona.*"
+      }
+    }
+  ],
+  "closing": {}
+}

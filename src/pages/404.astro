@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Pagina non trovata" description="La pagina che cercavi non esiste.">
+  <div class="page-content">
+    <section class="page-hero" aria-labelledby="not-found-h">
+      <div class="wrap">
+        <p class="t-label muted">404</p>
+        <h1 id="not-found-h">Non abbiamo trovato quella pagina</h1>
+        <p class="t-lead">
+          Il link potrebbe essere obsoleto o la pagina potrebbe essersi spostata. Torna alla pagina
+          iniziale o mettiti in contatto.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/">Torna alla pagina iniziale</a>
+          <a class="btn btn--secondary" href="/contact">Contatti</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>

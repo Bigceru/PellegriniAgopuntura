@@ -1,0 +1,96 @@
+---
+interface Props {
+	id?: string;
+	headline: string;
+	subheadline?: string;
+	ctaText?: string;
+	ctaUrl?: string;
+	secondaryText?: string;
+	secondaryUrl?: string;
+	image?: string;
+	imageAlt?: string;
+}
+
+// Optional strings arrive as '' from the CMS — hide what is empty, and
+// never render a button without both a label and a destination.
+const {
+	id = '',
+	headline,
+	subheadline = '',
+	ctaText = '',
+	ctaUrl = '',
+	secondaryText = '',
+	secondaryUrl = '',
+	image = '',
+	imageAlt = '',
+} = Astro.props;
+
+const hasSubheadline = subheadline.trim() !== '';
+const hasCta = ctaText.trim() !== '' && ctaUrl.trim() !== '';
+const hasSecondary = secondaryText.trim() !== '' && secondaryUrl.trim() !== '';
+const hasImage = image.trim() !== '';
+---
+
+{
+	hasImage ? (
+		<section class="hero hero--photo" id={id || undefined} data-enter data-calm="left" aria-labelledby="hero-h" style="padding: var(--space-6);">
+			<img
+				class="hero__bg"
+				src={image}
+				alt={imageAlt}
+				fetchpriority="high"
+				data-source="stand-in"
+				style="--ly-pos: 50% 45%; --ly-pos-phone: 50% 40%; object-fit: fill;"
+			/>
+			<div class="wrap">
+				<div class="hero-text">
+					<div class="hero__text">
+						<h1 id="hero-h">{headline}</h1>
+						{hasSubheadline && <p class="hero__lead">{subheadline}</p>}
+						<div class="btn-row">
+							{hasCta && (
+								<a class="btn btn--primary" href={ctaUrl}>
+									{ctaText}
+									<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+										<path class="m-arrow__stem" d="M1 6h8" />
+										<path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
+									</svg>
+								</a>
+							)}
+							{hasSecondary && (
+								<a class="btn btn--secondary" href={secondaryUrl}>
+									{secondaryText}
+								</a>
+							)}
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+	) : (
+		<section class="page-hero" id={id || undefined} aria-labelledby="hero-h">
+			<div class="wrap">
+				<h1 id="hero-h">{headline}</h1>
+				{hasSubheadline && <p class="t-lead">{subheadline}</p>}
+				{(hasCta || hasSecondary) && (
+					<div class="btn-row">
+						{hasCta && (
+							<a class="btn btn--primary" href={ctaUrl}>
+								{ctaText}
+								<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+									<path class="m-arrow__stem" d="M1 6h8" />
+									<path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
+								</svg>
+							</a>
+						)}
+						{hasSecondary && (
+							<a class="btn btn--secondary" href={secondaryUrl}>
+								{secondaryText}
+							</a>
+						)}
+					</div>
+				)}
+			</div>
+		</section>
+	)
+}

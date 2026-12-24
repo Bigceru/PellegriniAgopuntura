@@ -1,0 +1,66 @@
+{
+  "title": "Contatti",
+  "description": "Prenota una visita.",
+  "blocks": [
+    {
+      "discriminant": "hero",
+      "value": {
+        "headline": "Prenota una visita",
+        "subheadline": "Scegli lo studio che ti è più comodo e prenota direttamente dal loro sito.",
+        "ctaText": "Dynamo",
+        "ctaUrl": "https://poliambulatoriodynamo.com/contatti/",
+        "secondaryText": "Futura360",
+        "secondaryUrl": "https://prenota.alfadocs.com/o/dott-ssa-pellegrini-nadia-agopuntura-525173",
+        "image": "/taste/Calendar.jpeg",
+        "imageAlt": "Book and acupunture visit"
+      }
+    },
+    {
+      "discriminant": "hours",
+      "value": {
+        "title": "Orari e contatti",
+        "locations": [
+          {
+            "label": "Centro Dynamo",
+            "address": "Via G. Pascoli 4, Affi VR\n(4° piano dell'edificio)",
+            "bookLabel": "Prenota da Dynamo",
+            "bookUrl": "https://poliambulatoriodynamo.com/contatti/",
+            "mapLabel": "Indicazioni stradali Dynamo",
+            "mapUrl": "https://maps.app.goo.gl/zdAoxorobRTGjeLg9"
+          },
+          {
+            "label": "Futura 360",
+            "address": "Via Donatori di Sangue 9/E, Castiglione delle Stiviere",
+            "bookLabel": "Prenota da Futura 360",
+            "bookUrl": "https://prenota.alfadocs.com/o/dott-ssa-pellegrini-nadia-agopuntura-525173",
+            "mapLabel": "Indicazioni stradali Futura 360",
+            "mapUrl": "https://maps.app.goo.gl/dzPLuaJgBgvAJ1x99"
+          }
+        ],
+        "hours": [
+          {
+            "day": "Lunedì – Venerdì",
+            "time": "9:00–18:00"
+          },
+          {
+            "day": "Sabato",
+            "time": "9:00–13:00"
+          },
+          {
+            "day": "Domenica",
+            "time": "Chiuso"
+          }
+        ],
+        "note": "Solo su prenotazione. In caso di emergenza o bisogno di assistenza medica urgente, contatta i servizi di emergenza locali."
+      }
+    },
+    {
+      "discriminant": "callout",
+      "value": {
+        "tone": "notice",
+        "message": "L'agopuntura è una cura di supporto, non sostituisce la valutazione medica. Se i sintomi sono nuovi o in peggioramento, parlane prima con un medico."
+      }
+    }
+  ],
+  "closing": {}
+}

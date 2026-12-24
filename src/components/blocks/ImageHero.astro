@@ -1,0 +1,197 @@
+---
+interface FloatingButton {
+  label: string;
+  url: string;
+}
+
+type FloatPosition = 'top' | 'bottom' | 'center' | 'left' | 'right';
+
+interface FloatingGroup {
+  label?: string;
+  position?: FloatPosition;
+  offsetX?: string;
+  offsetY?: string;
+  buttons?: FloatingButton[];
+}
+
+interface FloatingSingle extends FloatingButton {
+  position?: FloatPosition;
+  offsetX?: string;
+  offsetY?: string;
+}
+
+interface Props {
+  id?: string;
+  image: string;
+  mobileImage?: string;
+  imageAlt?: string;
+  floatingGroups?: FloatingGroup[];
+  floatingButtons?: FloatingSingle[];
+}
+
+const {
+  id = '',
+  image,
+  mobileImage = '',
+  imageAlt = '',
+  floatingGroups = [],
+  floatingButtons = [],
+} = Astro.props;
+
+const hasImage = image.trim() !== '';
+const hasMobileImage = mobileImage.trim() !== '';
+const hasText = (value?: string): boolean => (value ?? '').trim() !== '';
+
+// Accepts any CSS length/expression (24px, 2rem, 10%, calc(...)), rejecting
+// characters that could break out of the inline custom property.
+const cssLength = (value?: string): string => {
+  const trimmed = (value ?? '').trim();
+  return trimmed !== '' && !/[;{}<>]/.test(trimmed) ? trimmed : '';
+};
+
+const validButtons = (items: FloatingButton[] = []) =>
+  items.filter((button) => hasText(button.label) && hasText(button.url));
+
+// Groups and individual buttons render as the same positioned wrapper; a
+// single button is just a one-button list.
+const lists = [
+  ...floatingGroups
+    .map((group) => ({
+      label: group.label ?? '',
+      position: group.position ?? 'bottom',
+      offsetX: cssLength(group.offsetX),
+      offsetY: cssLength(group.offsetY),
+      buttons: validButtons(group.buttons),
+    }))
+    .filter((group) => group.buttons.length > 0),
+  ...floatingButtons
+    .filter((button) => hasText(button.label) && hasText(button.url))
+    .map((button) => ({
+      label: '',
+      position: button.position ?? 'bottom',
+      offsetX: cssLength(button.offsetX),
+      offsetY: cssLength(button.offsetY),
+      buttons: [{ label: button.label, url: button.url }],
+    })),
+];
+
+const styleVars = (offsetX: string, offsetY: string) => {
+  const vars = [
+    offsetX !== '' ? `--hero-x:${offsetX}` : '',
+    offsetY !== '' ? `--hero-y:${offsetY}` : '',
+  ].filter(Boolean);
+  return vars.length > 0 ? vars.join(';') : undefined;
+};
+---
+
+{
+  hasImage && (
+    <section class="hero hero--photo image-hero" id={id || undefined} aria-label={imageAlt || 'Immagine'}>
+      <picture>
+        {hasMobileImage && <source media="(max-width: 639px)" srcset={mobileImage} />}
+        <img
+          class="hero__bg"
+          src={image}
+          alt={imageAlt}
+          fetchpriority="high"
+          style="--ly-pos: 50% 50%; --ly-pos-phone: 50% 50%"
+        />
+      </picture>
+
+      {lists.map((list) => (
+        <div
+          class:list={['hero-float', `hero-float--${list.position}`]}
+          role="group"
+          aria-label={hasText(list.label) ? list.label : undefined}
+          style={styleVars(list.offsetX, list.offsetY)}
+        >
+          {list.buttons.map((button) => (
+            <a class="btn btn--primary" href={button.url}>
+              {button.label}
+            </a>
+          ))}
+        </div>
+      ))}
+    </section>
+  )
+}
+
+<style>
+  /* Image-only hero: sits below fixed nav, fills remaining viewport. 
+     Keeps `hero hero--photo` in DOM for gate compatibility; this class owns the layout. */
+  .image-hero {
+    position: relative;
+    height: calc(100svh - var(--nav-height, 72px));
+    min-height: 320px;
+    margin-top: var(--nav-height, 72px);
+    padding: 0;
+    overflow: clip;
+    /* Letterbox bars blend with the site background when the image fits. */
+    background: var(--bg);
+  }
+  .image-hero .hero__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    /* The banner carries baked-in text: show all of it at every aspect ratio. */
+    object-fit: cover;
+  }
+
+  /* Floating button lists: top/bottom/center lay out as a row,
+     left/right as a column. --hero-x/--hero-y accept any CSS length. */
+  .image-hero .hero-float {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-3, 12px);
+    width: max-content;
+    max-width: calc(100% - 32px);
+  }
+  .image-hero .hero-float.hero-float--top {
+    top: var(--hero-y, 24px);
+    left: calc(50% + var(--hero-x, 0px));
+    transform: translateX(-50%);
+  }
+  .image-hero .hero-float.hero-float--bottom {
+    bottom: var(--hero-y, 24px);
+    left: calc(50% + var(--hero-x, 0px));
+    transform: translateX(-50%);
+  }
+  .image-hero .hero-float.hero-float--center {
+    top: calc(50% + var(--hero-y, 0px));
+    left: calc(50% + var(--hero-x, 0px));
+    transform: translate(-50%, -50%);
+  }
+  .image-hero .hero-float.hero-float--left,
+  .image-hero .hero-float.hero-float--right {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+  }
+  .image-hero .hero-float.hero-float--left {
+    left: var(--hero-x, 24px);
+    top: calc(50% + var(--hero-y, 0px));
+    transform: translateY(-50%);
+  }
+  .image-hero .hero-float.hero-float--right {
+    right: var(--hero-x, 24px);
+    top: calc(50% + var(--hero-y, 0px));
+    transform: translateY(-50%);
+    align-items: flex-end;
+  }
+  .image-hero .hero-float .btn {
+    height: 56px;
+    padding-inline: var(--space-6, 32px);
+    font-size: var(--text-lead, 18px);
+  }
+  /* Phones: the quick-link row is hidden; scrolling carries the journey. */
+  @media (max-width: 639px) {
+    .image-hero .hero-float { display: none; }
+  }
+</style>

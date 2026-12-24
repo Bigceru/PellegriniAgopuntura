@@ -1,0 +1,80 @@
+/* Tailwind v4 is CSS-first: the theme lives here, no tailwind.config.js. */
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* ---------------------------------------------------------------------------
+   Theme — warm sage & earth, echoing the home photo: sage green / olive
+   primary ("pine" keeps its utility names), ochre-brown accent ("honey"),
+   beige neutrals ("sand"). No purple, no gradients-on-everything.
+   --------------------------------------------------------------------------- */
+@theme {
+  /* Humanist system font stack — characterful where available, zero network. */
+  --font-sans:
+    "Seravek", "Gill Sans", "Avenir Next", "Segoe UI", ui-sans-serif, system-ui,
+    sans-serif;
+
+  /* Primary — sage / olive green */
+  --color-pine-50: #f4f5ee;
+  --color-pine-100: #e7eadc;
+  --color-pine-200: #cfd6bd;
+  --color-pine-300: #aeb995;
+  --color-pine-400: #8b9b73;
+  --color-pine-500: #6f825c;
+  --color-pine-600: #576848;
+  --color-pine-700: #45533a;
+  --color-pine-800: #394430;
+  --color-pine-900: #2f3828;
+  --color-pine-950: #1d2318;
+
+  /* Accent — ochre / wood brown */
+  --color-honey-50: #fbf6ec;
+  --color-honey-100: #f5e8d1;
+  --color-honey-200: #ead0a4;
+  --color-honey-300: #dbb174;
+  --color-honey-400: #c99150;
+  --color-honey-500: #a46425;
+  --color-honey-600: #8a551b;
+  --color-honey-700: #70431a;
+  --color-honey-800: #5c3717;
+  --color-honey-900: #4d2e15;
+  --color-honey-950: #2a180b;
+
+  /* Warm beige neutrals for page + panel surfaces (text uses Tailwind stone). */
+  --color-sand-50: #faf6ee;
+  --color-sand-100: #f2ebdd;
+  --color-sand-200: #e7dcc8;
+  --color-sand-300: #d5c5a8;
+  --color-sand-400: #c0ab89;
+
+  /* Shadows — soft, low, warm brown-tinted rather than plain black. */
+  --shadow-soft:
+    0 1px 2px rgb(42 33 24 / 0.05), 0 12px 32px -16px rgb(42 33 24 / 0.22);
+  --shadow-lift:
+    0 2px 4px rgb(42 33 24 / 0.06), 0 24px 40px -20px rgb(42 33 24 / 0.3);
+
+  /* Subtle hero entrance (apply with motion-safe:animate-hero-rise). */
+  --animate-hero-rise: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+   Kit (public/assets/kit.css) owns reset, body, focus, selection, and
+   reduced-motion behavior. This file keeps Tailwind theme + utilities for
+   inner-page CMS blocks that use Tailwind classes.
+   --------------------------------------------------------------------------- */
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+}

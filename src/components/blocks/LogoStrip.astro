@@ -1,0 +1,55 @@
+---
+interface LogoItem {
+	image: string;
+	alt?: string;
+	url?: string;
+}
+
+interface Props {
+	id?: string;
+	title?: string;
+	items?: LogoItem[];
+}
+
+const { id = '', title = '', items = [] } = Astro.props;
+
+const hasText = (value?: string): boolean => (value ?? '').trim() !== '';
+
+const logos = items.filter((item) => hasText(item.image));
+const hasTitle = hasText(title);
+---
+
+{
+	logos.length > 0 && (
+		<section class="logo-strip" id={id || undefined} aria-label={hasTitle ? title : 'Certificazioni e riconoscimenti'}>
+			<div class="wrap">
+				{hasTitle && <p class="t-label mb-5">{title}</p>}
+				<ul class="logo-strip__list">
+					{logos.map((logo) => {
+						const image = (
+							<img
+								class="max-h-16 w-auto object-contain"
+								src={logo.image}
+								alt={logo.alt ?? ''}
+								loading="lazy"
+								data-source="stand-in"
+							/>
+						);
+
+						return (
+							<li class="flex items-center justify-center">
+								{hasText(logo.url) ? (
+									<a class="logo-strip__link" href={logo.url}>
+										{image}
+									</a>
+								) : (
+									image
+								)}
+							</li>
+						);
+					})}
+				</ul>
+			</div>
+		</section>
+	)
+}

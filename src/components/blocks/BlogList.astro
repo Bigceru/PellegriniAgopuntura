@@ -1,0 +1,71 @@
+---
+import { getCollection } from 'astro:content';
+
+interface Props {
+	id?: string;
+}
+
+const { id = '' } = Astro.props;
+
+// Every article in src/content/blog, listed alphabetically by title.
+const posts = (await getCollection('blog')).sort((a, b) =>
+	a.data.title.localeCompare(b.data.title, 'it')
+);
+
+const hasText = (value?: string): boolean => (value ?? '').trim() !== '';
+---
+
+<section class="section" id={id || undefined} aria-label="Articoli del blog">
+	<div class="wrap">
+		{
+			posts.length > 0 ? (
+				<ul class="card-grid__list">
+					{posts.map((post) => (
+						<li class="h-full">
+							<article class="flex h-full flex-col">
+								{hasText(post.data.image) && (
+									<a
+										class="aspect-[4/3] overflow-hidden rounded-2xl"
+										href={`/blog/${post.id}`}
+										tabindex="-1"
+										aria-hidden="true"
+									>
+										<img
+											class="h-full w-full object-contain"
+											src={post.data.image}
+											alt=""
+											loading="lazy"
+											data-source="stand-in"
+										/>
+									</a>
+								)}
+
+								<div class="flex flex-1 flex-col pt-4">
+									<h3 class="text-lg font-semibold text-pine-950">
+										<a class="hover:text-pine-600" href={`/blog/${post.id}`}>
+											{post.data.title}
+										</a>
+									</h3>
+									{hasText(post.data.description) && (
+										<p class="mb-4 mt-2 leading-relaxed text-stone-600">{post.data.description}</p>
+									)}
+									<a class="btn btn--primary mt-auto w-full" href={`/blog/${post.id}`}>
+										Leggi l'articolo
+									</a>
+								</div>
+							</article>
+						</li>
+					))}
+				</ul>
+			) : (
+				<p class="t-lead">
+					Non ci sono ancora articoli. Si aggiungono dal pannello{' '}
+					<a class="underline" href="/keystatic">
+						Keystatic
+					</a>
+					.
+				</p>
+			)
+		}
+	</div>
+</section>

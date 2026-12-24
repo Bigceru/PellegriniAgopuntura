@@ -1,0 +1,18 @@
+{
+  "title": "Approfondimenti",
+  "description": "Articoli e approfondimenti su agopuntura, dolore e Medicina Tradizionale Cinese.",
+  "blocks": [
+    {
+      "discriminant": "hero",
+      "value": {
+        "headline": "Approfondimenti",
+        "subheadline": "Articoli e approfondimenti su agopuntura, dolore e Medicina Tradizionale Cinese."
+      }
+    },
+    {
+      "discriminant": "blogList",
+      "value": {}
+    }
+  ],
+  "closing": {}
+}

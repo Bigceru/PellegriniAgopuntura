@@ -1,0 +1,81 @@
+---
+interface CardItem {
+	image?: string;
+	imageAlt?: string;
+	title: string;
+	body?: string;
+	linkLabel?: string;
+	linkUrl?: string;
+}
+
+interface Props {
+	id?: string;
+	label?: string;
+	title?: string;
+	intro?: string;
+	columns?: '2' | '3';
+	items?: CardItem[];
+}
+
+const { id = '', label = '', title = '', intro = '', columns = '3', items = [] } = Astro.props;
+
+const hasText = (value?: string): boolean => (value ?? '').trim() !== '';
+
+const hasHead = hasText(label) || hasText(title) || hasText(intro);
+const cards = items
+	.filter((item) => hasText(item.title))
+	.map((item) => ({
+		...item,
+		hasImage: hasText(item.image),
+		hasBody: hasText(item.body),
+		hasLink: hasText(item.linkLabel) && hasText(item.linkUrl),
+	}));
+---
+
+{
+	cards.length > 0 && (
+		<section class="section" id={id || undefined} aria-label={hasText(title) ? title : 'Schede'}>
+			<div class="wrap">
+				{hasHead && (
+					<div class="section-head">
+						{hasText(label) && <p class="t-label">{label}</p>}
+						{hasText(title) && <h2>{title}</h2>}
+						{hasText(intro) && <p>{intro}</p>}
+					</div>
+				)}
+
+				<ul class:list={['card-grid__list', columns === '2' && 'card-grid__list--2']}>
+					{cards.map((card) => (
+						<li class="h-full">
+							<article class="flex h-full flex-col">
+								{card.hasImage && (
+									<div class="aspect-[4/3] overflow-hidden rounded-2xl" style="max-height: 50%;">	<!-- bg-sand-100 -->
+										<img
+											class="h-full w-full object-contain"
+											src={card.image}
+											alt={card.imageAlt ?? ''}
+											loading="lazy"
+											data-source="stand-in"
+										/>
+									</div>
+								)}
+
+								<div class="flex flex-1 flex-col pt-4">
+									<h3 class="text-lg font-semibold text-pine-950">{card.title}</h3>
+									{card.hasBody && (
+										<p class="mt-2 leading-relaxed text-stone-600">{card.body}</p>
+									)}
+									{card.hasLink && (
+										<a class="btn btn--primary w-full mt-4" href={card.linkUrl}>
+											{card.linkLabel}
+										</a>
+									)}
+								</div>
+							</article>
+						</li>
+					))}
+				</ul>
+			</div>
+		</section>
+	)
+}

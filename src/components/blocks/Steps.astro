@@ -1,0 +1,79 @@
+---
+interface StepItem {
+	title: string;
+	body?: string;
+	image?: string;
+	imageAlt?: string;
+}
+
+interface Props {
+	id?: string;
+	title?: string;
+	intro?: string;
+	image?: string;
+	imageAlt?: string;
+	items?: StepItem[];
+}
+
+// Optional strings arrive as '' — hide anything the editor left blank.
+const { id = '', title = '', intro = '', image = '', imageAlt = '', items = [] } = Astro.props;
+
+const hasText = (value?: string): boolean => (value ?? '').trim() !== '';
+
+const hasTitle = hasText(title);
+const hasIntro = hasText(intro);
+const hasImage = hasText(image);
+
+const steps = items
+	.filter((item) => hasText(item.title))
+	.map((item) => ({
+		title: item.title,
+		body: item.body ?? '',
+		hasBody: hasText(item.body),
+		image: item.image ?? '',
+		imageAlt: item.imageAlt ?? '',
+		hasImage: hasText(item.image),
+	}));
+---
+
+{
+	steps.length > 0 && (
+		<section class="section" id={id || undefined} aria-labelledby={hasTitle ? 'come-h' : undefined}>
+			<div class="wrap">
+				<div class="section-head">
+					{hasTitle && <h2 id="come-h">{title}</h2>}
+					{hasIntro && <p>{intro}</p>}
+				</div>
+
+				<ol class="steps__list">
+					{steps.map((step, index) => (
+						<li>
+							{step.hasImage && (
+								<div class="mb-4 aspect-[4/3] overflow-hidden rounded-2xl bg-sand-100">
+									<img
+										class="h-full w-full object-cover"
+										src={step.image}
+										alt={step.imageAlt}
+										loading="lazy"
+										data-source="stand-in"
+									/>
+								</div>
+							)}
+							<span class="steps__num" aria-hidden="true">
+								{String(index + 1).padStart(2, '0')}
+							</span>
+							<h3>{step.title}</h3>
+							{step.hasBody && <p>{step.body}</p>}
+						</li>
+					))}
+				</ol>
+
+				{hasImage && (
+					<div class="steps__photo">
+						<img src={image} alt={imageAlt} loading="lazy" data-source="stand-in" />
+					</div>
+				)}
+			</div>
+		</section>
+	)
+}

@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import RichText from '../../components/blocks/RichText.astro';
+
+export async function getStaticPaths() {
+	const posts = await getCollection('blog');
+	return posts.map((post) => ({
+		params: { slug: post.id },
+		props: { post },
+	}));
+}
+
+const { post } = Astro.props;
+const { title, description, image, imageAlt, content } = post.data;
+const hasImage = image.trim() !== '';
+---
+
+<Layout title={title} description={description}>
+	<div class="page-content">
+		<section class="page-hero article-hero" aria-labelledby="article-h">
+			<div class="wrap">
+				<p class="t-label">Approfondimento</p>
+				<h1 id="article-h">{title}</h1>
+			</div>
+		</section>
+		<RichText content={content}>
+			{hasImage && <img class="article-photo" src={image} alt={imageAlt} data-source="stand-in" />}
+		</RichText>
+	</div>
+</Layout>

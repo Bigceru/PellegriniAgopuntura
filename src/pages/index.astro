@@ -1,0 +1,31 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import PageBlocks from '../components/PageBlocks.astro';
+
+// The root URL serves the page whose slug is `home`, falling back to
+// `index` and then to the first page in the collection.
+const home =
+  (await getEntry('pages', 'home')) ??
+  (await getEntry('pages', 'index')) ??
+  (await getCollection('pages')).sort((a, b) => a.id.localeCompare(b.id))[0];
+
+const title = home?.data.title ?? 'Benvenuto';
+const description = home?.data.description ?? '';
+---
+
+<Layout title={title} description={description}>
+  {
+    home ? (
+      <PageBlocks blocks={home.data.blocks} />
+    ) : (
+      <section class="mx-auto max-w-3xl px-6 py-24">
+        <h1 class="text-3xl font-semibold tracking-tight">Nessuna pagina</h1>
+        <p class="mt-4 text-lg text-stone-600">
+          Apri l'<a class="underline" href="/keystatic">amministrazione Keystatic</a> per creare la
+          prima pagina.
+        </p>
+      </section>
+    )
+  }
+</Layout>

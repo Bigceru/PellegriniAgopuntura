@@ -1,0 +1,200 @@
+{
+  "title": "Home",
+  "description": "Agopuntura e cure di supporto, serene e basate sulle evidenze, nel cuore della città.",
+  "blocks": [
+    {
+      "discriminant": "imageHero",
+      "value": {
+        "image": "/taste/BackgroundImage.png",
+        "mobileImage": "/taste/BackgroundImage_mobile.jpeg",
+        "imageAlt": "Nadia Pellegrini",
+        "floatingGroups": [
+          {
+            "label": "MainBelowButtons",
+            "position": "bottom",
+            "offsetY": "5%",
+            "buttons": [
+              {
+                "label": "In cosa consiste?",
+                "url": "#come-funziona"
+              },
+              {
+                "label": "Per quali disturbi può essere utile?",
+                "url": "#cure-agopuntura"
+              },
+              {
+                "label": "FAQ",
+                "url": "#domande"
+              },
+              {
+                "label": "Contatti",
+                "url": "/contact"
+              }
+            ]
+          }
+        ],
+        "floatingButtons": []
+      }
+    },
+    {
+      "discriminant": "statement",
+      "value": {
+        "id": "cura",
+        "label": "Huangdi Neijing (Lingshu)",
+        "text": "\"Con gli aghi sottili si regola ciò che è in eccesso e si nutre ciò che è in difetto, affinché lo Yin e lo Yang tornino a incontrarsi e il Qi riprenda a scorrere come acqua limpida.\"",
+        "emphasis": "regola ciò che è in eccesso e si nutre ciò che è in difetto"
+      }
+    },
+    {
+      "discriminant": "steps",
+      "value": {
+        "id": "come-funziona",
+        "title": "Come funziona il trattamento",
+        "intro": "Ogni percorso inizia con una valutazione individuale e prosegue con sedute adattate alla risposta di ciascuno.",
+        "image": "/taste/photo-f2947204.webp",
+        "imageAlt": "Aghi sottili appoggiati su un piano chiaro",
+        "items": [
+          {
+            "title": "Colloquio e valutazione",
+            "body": "Un colloquio e una valutazione clinica individuale per comprendere le esigenze della persona e individuare le indicazioni terapeutiche più appropriate."
+          },
+          {
+            "title": "Aghi sterili monouso",
+            "body": "Tecniche scelte in base alla condizione e alla persona. Il trattamento è generalmente ben tollerato e può affiancarsi alle terapie farmacologiche e riabilitative quando indicato."
+          },
+          {
+            "title": "Tempi e modalità",
+            "body": "La risposta varia per condizione, durata e caratteristiche individuali: il beneficio può comparire già dalle prime sedute o richiedere un ciclo di 3–4 trattamenti. Numero e frequenza si definiscono alla valutazione iniziale e si adattano alla risposta."
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "cardGrid",
+      "value": {
+        "id": "cure-agopuntura",
+        "title": "Mi serve l'agopuntura?",
+        "intro": "L'agopuntura trova indicazione in numerose condizioni cliniche. Le evidenze scientifiche più consolidate riguardano in particolare:",
+        "columns": "3",
+        "items": [
+          {
+            "title": "Dolore muscolo-scheletrico",
+            "body": "Lombalgia, cervicalgia, dorsalgia, fibromialgia, tendinopatie, contratture muscolari e altre forme di dolore cronico."
+          },
+          {
+            "title": "Artrosi",
+            "body": "In particolare dell'anca e del ginocchio, per la riduzione del dolore e il miglioramento della funzionalità."
+          },
+          {
+            "title": "Cefalee ed emicrania",
+            "body": "Nella prevenzione degli attacchi e nella riduzione della frequenza degli episodi."
+          },
+          {
+            "title": "Dolore cronico",
+            "body": "Per diverse sindromi dolorose persistenti, anche quando i trattamenti convenzionali non hanno ottenuto risultati soddisfacenti."
+          },
+          {
+            "title": "Dolore postoperatorio e nausea",
+            "body": "Per la gestione di alcuni sintomi associati agli interventi chirurgici e ai trattamenti medici."
+          },
+          {
+            "title": "Disturbi ginecologici",
+            "body": "Sindrome premestruale, nausea gravidica, supporto ai percorsi di procreazione medicalmente assistita, gestione di alcuni sintomi della menopausa, come le vampate di calore."
+          },
+          {
+            "title": "Disturbi psichici",
+            "body": "Ansia, depressione, rimuginio psichico, disturbo post-traumatico da stress."
+          },
+          {
+            "title": "Disturbi gastrointestinali",
+            "body": "Stipsi cronica, dispepsia funzionale, distensione addominale, colon irritabile."
+          },
+          {
+            "title": "Sintomi da trattamenti oncologici",
+            "body": "Sintomi associati ai trattamenti oncologici, come nausea, dolore e affaticamento."
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "cardGrid",
+      "value": {
+        "id": "studio",
+        "title": "Dove trovarmi?",
+        "intro": "Ricevo in due diversi ambulatori:",
+        "columns": "2",
+        "items": [
+          {
+            "image": "/taste/dynamo.webp",
+            "imageAlt": "Centro medico Dynamo Affi",
+            "title": "Centro Dynamo — Affi (Verona)",
+            "body": "Via G. Pascoli 4, presso il Poliambulatorio Centro Dynamo, 4° piano dell'edificio.",
+            "linkLabel": "Prenota al Centro Dynamo",
+            "linkUrl": "https://poliambulatoriodynamo.com/contatti/"
+          },
+          {
+            "image": "/taste/futura360.png",
+            "imageAlt": "Poliambulatorio Futura 360",
+            "title": "Poliambulatorio Futura 360 — Castiglione delle Stiviere",
+            "body": "Via Donatori di Sangue 9/E, Castiglione delle Stiviere.",
+            "linkLabel": "Prenota al Poliambulatorio Futura 360",
+            "linkUrl": "https://prenota.alfadocs.com/o/dott-ssa-pellegrini-nadia-agopuntura-525173"
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "faq",
+      "value": {
+        "id": "domande",
+        "title": "Domande frequenti",
+        "intro": "Dalle basi della Medicina Tradizionale Cinese a tempi, sicurezza e ambiti di applicazione.",
+        "items": [
+          {
+            "question": "Che cos'è la Medicina Tradizionale Cinese?",
+            "answer": "È un sistema medico dalle origini millenarie che considera la persona nella sua globalità, con una visione integrata dell'equilibrio tra corpo, mente e funzioni fisiologiche. Tra le sue principali metodiche c'è l'agopuntura, oggi conosciuta e studiata anche dalla medicina scientifica occidentale."
+          },
+          {
+            "question": "Che cos'è l'agopuntura e come funziona?",
+            "answer": "È una metodica terapeutica che prevede l'inserimento di aghi sottilissimi, sterili e rigorosamente monouso in specifici punti del corpo. La stimolazione di questi punti attiva meccanismi neurofisiologici che coinvolgono il sistema nervoso centrale e periferico, favorendo la modulazione del dolore e diversi processi di regolazione dell'organismo. È studiata in numerosi studi clinici e ricerche scientifiche ed è praticata anche in ambito ospedaliero, nei centri di terapia del dolore e nei servizi di medicina integrata."
+          },
+          {
+            "question": "Cosa succede durante la prima visita?",
+            "answer": "Ogni percorso inizia con un colloquio e una valutazione clinica individuale, necessari per comprendere le tue esigenze e individuare le indicazioni terapeutiche più appropriate. Durante la valutazione iniziale si definiscono anche il numero e la frequenza delle sedute, che verranno poi adattati alla risposta individuale. Il trattamento utilizza aghi sterili monouso, con tecniche e modalità scelte in base alla condizione e alle caratteristiche della persona."
+          },
+          {
+            "question": "L'agopuntura fa male?",
+            "answer": "L'agopuntura è generalmente ben tollerata. Gli aghi sono sottilissimi, sterili e rigorosamente monouso e il loro inserimento è di solito poco doloroso, come un lieve pizzicore. Possono poi comparire formicolio, calore, pesantezza o una lieve tensione: sono sensazioni transitorie legate alla stimolazione dei punti (De Qi) e non vanno confuse con un dolore intenso o persistente. Trovi il dettaglio nella guida [Cosa si prova durante una seduta](/blog/cosa-si-prova-durante-una-seduta)."
+          },
+          {
+            "question": "Ho paura degli aghi: posso fare comunque l'agopuntura?",
+            "answer": "Sì. La paura degli aghi è comune e non è necessariamente legata alla paura del dolore: può nascere dal timore di perdere il controllo, da esperienze mediche passate o da un'ansia anticipatoria. L'approccio è graduale e personalizzato, in un ambiente sanitario attrezzato per gestire eventuali reazioni ansiose, e si può interrompere il trattamento in qualsiasi momento. [Leggi l'articolo completo sulla paura degli aghi](/blog/paura-degli-aghi)."
+          },
+          {
+            "question": "Quante sedute mi servono e dopo quanto tempo si vedono gli effetti?",
+            "answer": "Dipende dalla condizione trattata, dalla sua durata e dalle caratteristiche individuali. Alcuni percepiscono un beneficio già durante la prima seduta o nelle 24-48 ore successive; in altri casi i risultati arrivano in modo progressivo.\n\nIndicativamente, i disturbi acuti possono rispondere dopo 1-3 sedute, quelli cronici dopo 4-6, mentre i disturbi complessi o di lunga durata possono richiedere un percorso più lungo. Questi tempi sono orientativi: numero e frequenza delle sedute si definiscono durante la valutazione iniziale e si adattano alla risposta di ciascuno."
+          },
+          {
+            "question": "Quanto dura una seduta di agopuntura?",
+            "answer": "Dopo l'inserimento degli aghi si rimane comodamente sdraiati per circa 30 minuti in un ambiente tranquillo. Molte persone riferiscono una progressiva sensazione di rilassamento, distensione muscolare e quiete mentale; altre avvertono sensazioni più sottili o nessun cambiamento immediato. Ogni esperienza è individuale e il trattamento viene sempre modulato sul comfort della persona."
+          },
+          {
+            "question": "È sicura e può essere associata ai farmaci?",
+            "answer": "L'agopuntura presenta un profilo di sicurezza favorevole quando praticata da personale medico adeguatamente formato. Quando indicato, può essere associata alle terapie farmacologiche e riabilitative."
+          },
+          {
+            "question": "Sostituisce le altre cure?",
+            "answer": "No: non si pone in alternativa alla medicina convenzionale, ma è una risorsa terapeutica complementare che può contribuire a migliorare l'efficacia complessiva dei percorsi di cura. In un approccio multidisciplinare può integrarsi con altre terapie e competenze specialistiche, per affrontare i disturbi in maniera completa e personalizzata."
+          },
+          {
+            "question": "In gravidanza o in presenza di altre condizioni particolari?",
+            "answer": "La valutazione clinica individuale serve proprio a stabilire indicazioni e modalità più appropriate per ogni persona. L'agopuntura può essere presa in considerazione, tra l'altro, per la nausea gravidica e alcuni sintomi della menopausa, ma ogni caso viene valutato dal punto di vista medico, tenendo conto delle condizioni individuali e delle terapie in corso."
+          }
+        ]
+      }
+    }
+  ],
+  "closing": {
+    "title": "Contattami per prenotare una visita."
+  }
+}

@@ -1,0 +1,74 @@
+---
+import Hero from './blocks/Hero.astro';
+import FeaturesGrid from './blocks/FeaturesGrid.astro';
+import Callout from './blocks/Callout.astro';
+import RichText from './blocks/RichText.astro';
+import Services from './blocks/Services.astro';
+import Steps from './blocks/Steps.astro';
+import Stats from './blocks/Stats.astro';
+import Testimonials from './blocks/Testimonials.astro';
+import Faq from './blocks/Faq.astro';
+import Hours from './blocks/Hours.astro';
+import Statement from './blocks/Statement.astro';
+import PhotoPair from './blocks/PhotoPair.astro';
+import ImageHero from './blocks/ImageHero.astro';
+import SplitHero from './blocks/SplitHero.astro';
+import ValueStrip from './blocks/ValueStrip.astro';
+import MediaText from './blocks/MediaText.astro';
+import CardGrid from './blocks/CardGrid.astro';
+import BlogList from './blocks/BlogList.astro';
+import LogoStrip from './blocks/LogoStrip.astro';
+
+interface Props {
+  blocks: import('astro:content').CollectionEntry<'pages'>['data']['blocks'];
+}
+
+const { blocks } = Astro.props;
+---
+
+{
+  blocks.map((block) => {
+    switch (block.discriminant) {
+      case 'hero':
+        return <Hero {...block.value} />;
+      case 'features':
+        return <FeaturesGrid {...block.value} />;
+      case 'callout':
+        return <Callout {...block.value} />;
+      case 'richText':
+        return <RichText {...block.value} />;
+      case 'services':
+        return <Services {...block.value} />;
+      case 'steps':
+        return <Steps {...block.value} />;
+      case 'stats':
+        return <Stats {...block.value} />;
+      case 'testimonials':
+        return <Testimonials {...block.value} />;
+      case 'faq':
+        return <Faq {...block.value} />;
+      case 'hours':
+        return <Hours {...block.value} />;
+      case 'statement':
+        return <Statement {...block.value} />;
+      case 'photoPair':
+        return <PhotoPair {...block.value} />;
+      case 'imageHero':
+        return <ImageHero {...block.value} />;
+      case 'splitHero':
+        return <SplitHero {...block.value} />;
+      case 'valueStrip':
+        return <ValueStrip {...block.value} />;
+      case 'mediaText':
+        return <MediaText {...block.value} />;
+      case 'cardGrid':
+        return <CardGrid {...block.value} />;
+      case 'blogList':
+        return <BlogList {...block.value} />;
+      case 'logoStrip':
+        return <LogoStrip {...block.value} />;
+      default:
+        return null;
+    }
+  })
+}

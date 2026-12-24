@@ -1,0 +1,87 @@
+---
+interface StatItem {
+	value: string;
+	label: string;
+	detail?: string;
+}
+
+interface Props {
+	id?: string;
+	title?: string;
+	items?: StatItem[];
+}
+
+// Optional strings arrive as '' — omit the title when the editor leaves it blank.
+const { id = '', title = '', items = [] } = Astro.props;
+
+const hasText = (value?: string): boolean => (value ?? '').trim() !== '';
+
+const hasTitle = hasText(title);
+
+// Value and label are both required: a number without its label (or the
+// reverse) would be meaningless, so incomplete entries are skipped.
+const stats = items
+	.filter((item) => hasText(item.value) && hasText(item.label))
+	.map((item) => ({
+		value: item.value,
+		label: item.label,
+		detail: item.detail ?? '',
+		hasDetail: hasText(item.detail),
+	}));
+
+// Keep the band balanced for whatever count the editor adds.
+const gridCols =
+	stats.length === 1
+		? 'sm:grid-cols-1'
+		: stats.length === 2
+			? 'sm:grid-cols-2'
+			: stats.length === 4
+				? 'sm:grid-cols-2 lg:grid-cols-4'
+				: 'sm:grid-cols-3';
+---
+
+{
+	stats.length > 0 && (
+		<section class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16" id={id || undefined}>
+			{hasTitle && (
+				<h2 class="text-center text-3xl font-semibold tracking-tight text-pine-950 sm:text-4xl">{title}</h2>
+			)}
+
+			<div
+				class:list={[
+					'relative overflow-hidden rounded-3xl border border-sand-200 bg-sand-100 shadow-soft',
+					hasTitle && 'mt-10 sm:mt-12',
+				]}
+			>
+				<!-- Soft, warm atmosphere inside the band; decorative only. -->
+				<div class="pointer-events-none absolute inset-0" aria-hidden="true">
+					<div class="absolute -left-24 -top-28 h-64 w-64 rounded-full bg-pine-200/40 blur-3xl"></div>
+					<div class="absolute -bottom-28 -right-20 h-64 w-64 rounded-full bg-honey-200/50 blur-3xl"></div>
+				</div>
+
+				<dl
+					class:list={[
+						'relative grid grid-cols-1 gap-y-10 px-6 py-10 sm:gap-x-8 sm:px-10 sm:py-12',
+						gridCols,
+					]}
+				>
+					{stats.map((stat) => (
+						<div class="flex flex-col items-center text-center">
+							<dt class="order-2 mt-2.5 text-xs font-semibold uppercase tracking-widest text-stone-600">
+								{stat.label}
+							</dt>
+							<dd class="order-1 text-4xl font-semibold leading-tight tracking-tight text-pine-950 tabular-nums sm:text-5xl">
+								{stat.value}
+							</dd>
+							{stat.hasDetail && (
+								<dd class="order-3 mt-2 text-pretty text-sm leading-relaxed text-stone-600">
+									{stat.detail}
+								</dd>
+							)}
+						</div>
+					))}
+				</dl>
+			</div>
+		</section>
+	)
+}

@@ -1,0 +1,33 @@
+---
+interface Props {
+	id?: string;
+	label?: string;
+	text: string;
+	emphasis?: string;
+}
+
+// The page's one statement. The first whole-word match of `emphasis` turns
+// into <strong>, which the moment paints in the accent instead of the ink.
+const { id = '', label = '', text, emphasis = '' } = Astro.props;
+
+const hasLabel = label.trim() !== '';
+const word = emphasis.trim();
+const parts =
+	word !== '' && text.includes(word)
+		? text.split(new RegExp(`(${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`))
+		: [text];
+---
+
+<section
+	class="section statement ground-inverse"
+	id={id || undefined}
+	data-moment="word-highlight"
+	aria-label={hasLabel ? label : 'La cura'}
+>
+	<div class="wrap">
+		{hasLabel && <p class="t-label">{label}</p>}
+		<p class="mo-wh__text">
+			{parts.map((part, index) => (index % 2 === 1 ? <strong>{part}</strong> : part))}
+		</p>
+	</div>
+</section>

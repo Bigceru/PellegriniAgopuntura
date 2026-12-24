@@ -1,0 +1,107 @@
+---
+import { marked } from 'marked';
+
+type ImagePosition = 'left' | 'right';
+
+interface LinkItem {
+	label: string;
+	url: string;
+}
+
+interface Props {
+	id?: string;
+	label?: string;
+	title: string;
+	body?: string;
+	links?: LinkItem[];
+	image?: string;
+	imageAlt?: string;
+	imagePosition?: ImagePosition;
+	ctaText?: string;
+	ctaUrl?: string;
+}
+
+const {
+	id = '',
+	label = '',
+	title,
+	body = '',
+	links = [],
+	image = '',
+	imageAlt = '',
+	imagePosition = 'right',
+	ctaText = '',
+	ctaUrl = '',
+} = Astro.props;
+
+const hasText = (value?: string): boolean => (value ?? '').trim() !== '';
+
+const hasLabel = hasText(label);
+const hasBody = hasText(body);
+const hasImage = hasText(image);
+const hasCta = hasText(ctaText) && hasText(ctaUrl);
+
+const bodyHtml = hasBody ? (marked.parse(body) as string) : '';
+const pills = links.filter((link) => hasText(link.label) && hasText(link.url));
+---
+
+{
+	hasText(title) && (
+		<section class="section" id={id || undefined} aria-label={title}>
+			<div class="wrap grid items-center">
+				<div
+					class:list={[
+						hasImage ? 'span-6' : 'span-12',
+						imagePosition === 'left' && hasImage && 'lg:order-last',
+					]}
+				>
+					<div class="section-head">
+						{hasLabel && <p class="t-label">{label}</p>}
+						<h2>{title}</h2>
+					</div>
+
+					{hasBody && <div class="prose prose-lg max-w-none" set:html={bodyHtml} />}
+
+					{pills.length > 0 && (
+						<ul class="mt-6 flex flex-wrap gap-2">
+							{pills.map((link) => (
+								<li>
+									<a
+										class="inline-flex rounded-full border border-stone-300 px-3 py-1.5 text-sm font-medium text-pine-800 transition-colors hover:border-pine-400 hover:text-pine-600"
+										href={link.url}
+									>
+										{link.label}
+									</a>
+								</li>
+							))}
+						</ul>
+					)}
+
+					{hasCta && (
+						<div class="btn-row mt-6">
+							<a class="btn btn--primary" href={ctaUrl}>{ctaText}</a>
+						</div>
+					)}
+				</div>
+
+				{hasImage && (
+					<div
+						class:list={[
+							'span-6 frame frame--photo',
+							imagePosition === 'left' && 'lg:order-first',
+						]}
+						style="--ratio: 75%"
+					>
+						<img
+							class="frame__img"
+							src={image}
+							alt={imageAlt}
+							loading="lazy"
+							data-source="stand-in"
+						/>
+					</div>
+				)}
+			</div>
+		</section>
+	)
+}

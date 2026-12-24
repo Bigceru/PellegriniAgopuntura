@@ -1,0 +1,309 @@
+---
+import '../styles/global.css';
+import '../styles/site.css';
+import { getCollection, getEntry } from 'astro:content';
+import creditsJson from '../../public/taste/credits.json';
+
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description = '' } = Astro.props;
+
+// Site constants — the practice identity used in chrome, SEO and footer.
+const siteName = 'Agopuntura';
+const siteTagline = 'Agopuntura e Nadia Pellegrini - Trattamenti di agopuntura per il benessere e l’equilibrio psicofisico.';
+
+// Nav comes from the CMS: the `home` page links to "/", every other page to
+// `/${id}`. Home sorts first, the rest alphabetically.
+const pages = (await getCollection('pages')).sort((a, b) => {
+	if (a.id === 'home') return -1;
+	if (b.id === 'home') return 1;
+	return a.data.title.localeCompare(b.data.title);
+});
+
+const navLinks = pages.length
+	? pages.map((page) => ({
+			href: page.id === 'home' ? '/' : `/${page.id}`,
+			label: page.data.title,
+		}))
+	: [
+			{ href: '/', label: 'Home' },
+			{ href: '/about', label: 'Chi sono' },
+			{ href: '/contact', label: 'Contatti' },
+		];
+
+// The one action lives in the hero's own data: the nav, the close and the
+// phone bar repeat its words, so no page carries a second wording.
+const home = await getEntry('pages', 'home');
+const heroBlock = home?.data.blocks.find((block) => block.discriminant === 'hero');
+const heroValue = heroBlock?.discriminant === 'hero' ? heroBlock.value : undefined;
+const primaryLabel = heroValue?.ctaText?.trim() || 'Prenota una visita';
+const primaryHref = heroValue?.ctaUrl?.trim() || '/contact';
+
+// The closing words live at the top of home.json; inner pages repeat them.
+const closing = home?.data.closing;
+const closeTitle = closing?.title?.trim() || 'Contattami per saperne di più e prenotare una visita.';
+
+// Compare without trailing slashes so "/about/" matches "/about".
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+
+// The home page reads as the site title; every other page is "Page — Site".
+const pageTitle = /^home$/i.test(title.trim())
+	? `${siteName} — Agopuntura per dolore e stress`
+	: `${title} — ${siteName}`;
+
+// Optional CMS strings arrive as "" — fall back to the site tagline.
+const metaDescription = description.trim() !== '' ? description : siteTagline;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).href;
+const year = new Date().getFullYear();
+
+// Footer credits list only the Wikimedia photos the pages actually use;
+// the list lives in public/taste/credits.json, not in the markup.
+const credits = creditsJson.photos as { by: string; licence: string; page: string; file: string }[];
+const pageBlob = pages.map((page) => JSON.stringify(page.data)).join(' ');
+const usedCredits = credits.filter((credit) => pageBlob.includes(credit.file));
+---
+
+<!doctype html>
+<html lang="it" data-type="service" data-radius="soft" data-buttons="block" data-motion>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>{pageTitle}</title>
+		<meta name="description" content={metaDescription} />
+		<meta name="site-kind" content="other" />
+		<meta name="page-type" content="service" />
+		<link rel="canonical" href={canonicalUrl} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" sizes="32x32" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="theme-color" content="#f8f3ea" />
+
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="it_IT" />
+		<meta property="og:title" content={pageTitle} />
+		<meta property="og:description" content={metaDescription} />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:title" content={pageTitle} />
+		<meta name="twitter:description" content={metaDescription} />
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500&family=Red+Hat+Text:wght@400;500&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="/assets/kit.css" />
+		<!-- the hero's entrance waits for motion.js instead of flashing -->
+		<script>
+			document.documentElement.classList.add('m-enter');
+			setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700);
+		</script>
+		<script>
+			document.documentElement.classList.add('mo-js');
+			setTimeout(() => document.documentElement.classList.add('mo-safe'), 2500);
+		</script>
+		<link rel="modulepreload" href="/assets/moments/moments.js" />
+		<link rel="modulepreload" href="/assets/moments/lib.js" />
+		<link rel="modulepreload" href="/assets/moments/word-highlight/moment.js" />
+	</head>
+	<body>
+		<!-- type: service
+		     deal: hero photo, nav nav-split, close close-type, footer footer-columns, rhythm dark-band, buttons block, mark initial
+		     moments: word-highlight on #cura -->
+		<header class="nav nav--split">
+			<div class="wrap nav__bar">
+				<a class="skip-link" href="#main-content">Vai al contenuto</a>
+				<a class="nav__logo" href="/"><span class="mark mark--initial" aria-hidden="true">A</span>{siteName}</a>
+				<nav class="nav__links" aria-label="Navigazione principale">
+					{
+						navLinks.map((link) => {
+							const isCurrent = link.href === currentPath;
+							return (
+								<div class="nav__item">
+									<a
+										class="nav__link"
+										href={link.href}
+										aria-current={isCurrent ? 'page' : undefined}
+									>
+										{link.label}
+									</a>
+								</div>
+							);
+						})
+					}
+				</nav>
+				<div class="nav__actions">
+					<a class="btn btn--primary" href={primaryHref}>{primaryLabel}</a>
+				</div>
+				<button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+					<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+						<path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+					</svg>
+				</button>
+			</div>
+		</header>
+
+		<main id="main-content">
+			<slot />
+		</main>
+
+		<button
+			class="scroll-btn"
+			type="button"
+			aria-label="Vai alla sezione successiva"
+			title="Sezione successiva"
+			hidden
+		>
+			<svg viewBox="0 0 24 24" aria-hidden="true">
+				<path d="M6 9.5 12 15.5 18 9.5"></path>
+			</svg>
+		</button>
+
+		<footer class="footer closing" id="contatti" aria-labelledby="close-h">
+			<div class="wrap">
+				<!-- Hide the footer contact redirect if I am visiting the contact page -->
+				<!-- { currentPath !== '/contact' ? 
+				<div class="closing__cta close--type">
+					<div class="section-head">
+						<p class="t-label muted">Contatti</p>
+						<h2 id="close-h">{closeTitle}</h2>
+					</div>
+					<a class="btn btn--primary btn--xl btn--wide" href={primaryHref}>
+						{primaryLabel}
+						<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+							<path class="m-arrow__stem" d="M1 6h8"></path>
+							<path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path>
+						</svg>
+					</a>
+				</div>
+				: '' } -->
+				<div class="closing__links">
+					<div class="grid">
+						<div class="span-6 stack-4">
+							<a class="nav__logo" href="/"><span class="mark mark--initial" aria-hidden="true">A</span>{siteName}</a>
+							<p class="footer__lede">{siteTagline}</p>
+						</div>
+						<div class="span-2 footer__col">
+							<h3>Pagine</h3>
+							<ul>
+								{navLinks.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+							</ul>
+						</div>
+						<div class="span-2 footer__col">
+							<h3>Trattamenti</h3>
+							<ul>
+								<li><a href="/#cure-agopuntura">Mi serve l'agopuntura?</a></li>
+								<li><a href="/#come-funziona">Come funziona</a></li>
+								<li><a href="/#domande">Domande frequenti</a></li>
+							</ul>
+						</div>
+						<div class="span-2 footer__col">
+							<h3>Studio</h3>
+							<ul>
+								<li><a href="/#studio">Lo studio</a></li>
+								<li><a href="/#cura">La cura</a></li>
+								<li><a href={primaryHref}>{primaryLabel}</a></li>
+							</ul>
+						</div>
+					</div>
+					<div class="footer__legal">
+						<span>&copy; {year} {siteName}</span>
+						{usedCredits.length > 0 && (
+							<details class="credits">
+								<summary>Fotografie da Wikimedia Commons</summary>
+								<p>
+									{usedCredits.map((credit) => (
+										<>
+											<a href={credit.page}>{credit.by}</a>, {credit.licence}.{' '}
+										</>
+									))}
+								</p>
+							</details>
+						)}
+					</div>
+				</div>
+			</div>
+		</footer>
+
+		<script type="module" src="/assets/system.js"></script>
+		<script type="module" src="/assets/motion/motion.js"></script>
+
+		<script>
+			const scrollButton = document.querySelector('.scroll-btn');
+			const stops = [
+				...document.querySelectorAll('main > section, main > .page-content > *, footer.closing'),
+			].filter((element) => element.getBoundingClientRect().height > 0);
+
+			if (scrollButton && stops.length > 1) {
+				const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+				const navHeight = () =>
+					parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) || 0;
+				const stepNudge = () =>
+					parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--space-7')) || 48;
+
+				const currentIndex = () => {
+					const marker = window.scrollY + navHeight() + 4;
+					let index = 0;
+					stops.forEach((stop, position) => {
+						if (stop.getBoundingClientRect().top + window.scrollY <= marker) index = position;
+					});
+					return index;
+				};
+
+				let targetIndex = currentIndex();
+				let settling = false;
+				let settleTimer;
+
+				const labelFor = (index) =>
+					index === stops.length - 1 ? 'Torna all’inizio' : 'Vai alla sezione successiva';
+				const updateLabel = (index) => {
+					const label = labelFor(index);
+					scrollButton.setAttribute('aria-label', label);
+					scrollButton.title = label;
+				};
+				const settle = () => {
+					settling = false;
+					targetIndex = currentIndex();
+					updateLabel(targetIndex);
+				};
+
+				scrollButton.addEventListener('click', () => {
+					const base = settling ? targetIndex : currentIndex();
+					const next = (base + 1) % stops.length;
+					const stop = stops[next];
+					// Land slightly inside the next section so each step reads clearly.
+					const top =
+						stop.getBoundingClientRect().top + window.scrollY - navHeight() + (next === 0 ? 0 : stepNudge());
+					const max = document.documentElement.scrollHeight - window.innerHeight;
+
+					targetIndex = next;
+					settling = true;
+					updateLabel(next);
+					clearTimeout(settleTimer);
+					settleTimer = window.setTimeout(settle, 800);
+					window.scrollTo({
+						top: Math.max(0, Math.min(top, max)),
+						behavior: reduced.matches ? 'auto' : 'smooth',
+					});
+				});
+
+				window.addEventListener('scrollend', settle, { passive: true });
+				window.addEventListener(
+					'scroll',
+					() => {
+						if (!settling) settle();
+					},
+					{ passive: true },
+				);
+
+				updateLabel(targetIndex);
+				scrollButton.hidden = false;
+			}
+		</script>
+	</body>
+</html>
