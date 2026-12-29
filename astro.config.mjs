@@ -7,6 +7,8 @@ import keystatic from '@keystatic/astro';
 import cloudflare from '@astrojs/cloudflare';
 import tailwindcss from '@tailwindcss/vite';
 
+import sitemap from '@astrojs/sitemap';
+
 // Vite only exposes `.env` to bundled modules (`import.meta.env`), and this
 // config runs before that happens, so read the values straight from the file.
 // A real shell environment variable still takes precedence.
@@ -38,7 +40,14 @@ export default defineConfig({
   ...(isProductionBuild
     ? { adapter: cloudflare({ imageService: 'passthrough' }) }
     : {}),
-  integrations: [react(), markdoc(), keystatic()],
+  integrations: [react(),
+    markdoc(),
+    keystatic(),
+    sitemap({
+      // Keystatic routes are on-demand and /404 shouldn't be indexed
+    filter: (page) => !page.includes('/keystatic') && !page.includes('/api/keystatic') && !page.endsWith('/404/'),
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

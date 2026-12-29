@@ -4,3 +4,5 @@ Allow: /
 # Keystatic admin UI and API
 Disallow: /keystatic
 Disallow: /api/keystatic
+
+Sitemap: https://pellegriniagopuntura.it/sitemap-index.xml
