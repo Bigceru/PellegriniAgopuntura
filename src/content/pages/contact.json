@@ -53,13 +53,6 @@
         ],
         "note": "Solo su prenotazione. In caso di emergenza o bisogno di assistenza medica urgente, contatta i servizi di emergenza locali."
       }
-    },
-    {
-      "discriminant": "callout",
-      "value": {
-        "tone": "notice",
-        "message": "L'agopuntura è una cura di supporto, non sostituisce la valutazione medica. Se i sintomi sono nuovi o in peggioramento, parlane prima con un medico."
-      }
     }
   ],
   "closing": {}
